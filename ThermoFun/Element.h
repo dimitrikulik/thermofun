@@ -56,7 +56,7 @@ public:
     auto setVolume(double value) -> void;
 
     /// Set the valence of the element
-    auto setValence(int value) -> void;
+    auto setValence(double value) -> void;
 
     /// Set the class_ of the element (as in element.thrift)
     auto setClass(int value) -> void;
@@ -92,7 +92,7 @@ public:
     auto volume() const -> double;
 
     /// Return the valence of the element
-    auto valence() const -> int;
+    auto valence() const -> double;
 
     /// Return the class of the element (as in element.thrift)
     auto class_() const -> int;

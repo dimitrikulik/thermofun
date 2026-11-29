@@ -26,7 +26,7 @@ struct Element::Impl
     double volume;
 
     /// The valence of the element
-    int valence = 777;
+    double valence = 777.0;
 
     /// The molar mass of the chemical element (in units of g/mol)
     double molarMass;
@@ -115,7 +115,7 @@ auto Element::setVolume(double value) -> void
     pimpl->volume = value;
 }
 
-auto Element::setValence(int value) -> void
+auto Element::setValence(double value) -> void
 {
     pimpl->valence = value;
 }
@@ -170,7 +170,7 @@ auto Element::volume() const -> double
     return pimpl->volume;
 }
 
-auto Element::valence() const -> int
+auto Element::valence() const -> double
 {
     return pimpl->valence;
 }
@@ -202,7 +202,7 @@ ChemicalFun::ElementKey Element::toElementKey(ChemicalFun::ElementValues &eldata
     eldata.entropy = entropy();
     eldata.heat_capacity = heatCapacity();
     eldata.volume = volume();
-    if(valence()==777)
+    if(valence()==777.0)
     {
         setValence(ChemicalFun::DBElements::defaultValence(symbol()));
     }

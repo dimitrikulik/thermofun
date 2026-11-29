@@ -27,6 +27,7 @@ build/
 build-gui/
 python/pyThermoFun/build/
 .vscode/
+.cache/
 python/tests/PyThermoFun.so
 tests/autoTest/ThirdParty/modules/InstallThirdPartyLibs-old.cmake
 tests/autoTest/install-thirdparty-old.sh

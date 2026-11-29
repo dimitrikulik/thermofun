@@ -113,6 +113,29 @@ class TestDatabase(unittest.TestCase):
         assert elements[list(elements.keys())[1]] == 4
         assert elements[list(elements.keys())[2]] == 0
 
+    def test_fractional_valence_formula_parser(self):
+        goet = thermofun.Element()
+        goet.setName('Goet')
+        goet.setSymbol('Goet')
+        goet.setValence(1.5)
+        assert goet.valence() == pytest.approx(1.5)
+        goet.setValence(0.0)
+        self.database.addElement(goet)
+
+        elements = self.database.parseSubstanceFormula('Goet|1.5|OH0.5@')
+        by_sym = {el.symbol(): coef for el, coef in elements.items()}
+        assert by_sym['Goet'] == pytest.approx(1.0)
+        assert by_sym['O'] == pytest.approx(1.0)
+        assert by_sym['H'] == pytest.approx(0.5)
+        assert by_sym['Zz'] == pytest.approx(0.0)
+
+        elements2 = self.database.parseSubstanceFormula('Goet|+0.5|OH-0.5')
+        by_sym2 = {el.symbol(): coef for el, coef in elements2.items()}
+        assert by_sym2['Goet'] == pytest.approx(1.0)
+        assert by_sym2['O'] == pytest.approx(1.0)
+        assert by_sym2['H'] == pytest.approx(1.0)
+        assert by_sym2['Zz'] == pytest.approx(-0.5)
+
     def test_add_json_reaction_substance(self):
         reacLit = R'''
 {
